@@ -81,7 +81,6 @@ export default {
   shell: {
     themes: { dark: 'Ciemny', light: 'Jasny' },
     tagline: 'monitoring',
-    signOut: 'Wyloguj się',
     notFound: 'Nie znaleziono strony',
   },
   signIn: {

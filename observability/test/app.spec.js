@@ -27,6 +27,8 @@ test('draws the time-series panels with the vendored uPlot', async ({ page }) =>
 })
 
 test('switches to Polish and remembers it', async ({ page }) => {
+  // The language picker sits in the panel of the account menu.
+  await page.click('button[aria-label="Account and settings"]')
   await page.click('button[aria-label^="Language"]')
   const items = await page.$$('[role=menuitemradio]')
   for (const item of items) {

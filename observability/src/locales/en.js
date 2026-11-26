@@ -26,7 +26,6 @@ export default {
   shell: {
     themes: { dark: 'Dark', light: 'Light' },
     tagline: 'observability',
-    signOut: 'Sign out',
     notFound: 'Page not found',
   },
   signIn: {

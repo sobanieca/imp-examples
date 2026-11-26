@@ -1,13 +1,13 @@
 import { component } from 'imp'
 import { lang } from 'imp/i18n'
-import { luActivity, luLayoutDashboard, luLogOut, luPlug } from 'imp/icons'
+import { luActivity, luLayoutDashboard, luPlug } from 'imp/icons'
 import { initHttpClient } from 'imp/http'
 import { redirect, router, wait } from 'imp/router'
 import { initState } from 'imp/state'
-import { icon, menuButton } from 'imp/std'
+import { icon } from 'imp/std'
 import { emptyState } from 'imp/std/display'
 import { toast } from 'imp/std/feedback'
-import { appLogo, langSelect, notifications, shell, themeSelect } from 'imp/std/shell'
+import { accountMenu, appLogo, langSelect, notifications, shell, themeSelect } from 'imp/std/shell'
 import { alertFeed } from './alert-feed.js'
 import { app } from './app-map.js'
 import { connectorList } from './connectors/connector-list.js'
@@ -71,28 +71,20 @@ export const root = component('beacon-root', {
           [app.dashboards.$dashboardId.edit]: { hidden: true },
           [app.connectors]: { icon: luPlug },
         },
-        extras: [
-          notifications({ variant: 'ghost' }),
-          langSelect({ languages: LANGUAGES, variant: 'ghost', remember: false }),
-          // The labels of the theme choices are plain strings, so the picker is
-          // built again in the new language.
-          lang.view(() => themeSelect({ themes: themeChoices(), variant: 'ghost' })),
-          menuButton(
-            {
-              variant: 'ghost',
-              trigger: 'arrow',
-              items: [
-                {
-                  id: 'sign-out',
-                  label: message('shell.signOut'),
-                  icon: luLogOut,
-                  onClick: signOut,
-                },
-              ],
-            },
-            session.text((user) => user?.name ?? ''),
-          ),
-        ],
+        navbarExtras: session.view((user) =>
+          user
+            ? [
+                notifications({ variant: 'ghost' }),
+                accountMenu(
+                  { name: user.name, description: user.email, onSignOut: signOut },
+                  langSelect({ languages: LANGUAGES, variant: 'ghost', remember: false }),
+                  // The labels of the theme choices are plain strings, so the picker is
+                  // built again in the new language.
+                  lang.view(() => themeSelect({ themes: themeChoices(), variant: 'ghost' })),
+                ),
+              ]
+            : null,
+        ),
         signIn: app.signIn,
       },
       toast(),
