@@ -1,6 +1,6 @@
 import { component } from 'imp'
 import { lang, t } from 'imp/i18n'
-import { luLayoutDashboard, luPencil, luPlus, luTrash2 } from 'imp/icons'
+import { luLayoutDashboard, luPencil, luPlus, luTrash } from 'imp/icons'
 import { useHttpClient } from 'imp/http'
 import { navigate } from 'imp/router'
 import { computed, initState, useState } from 'imp/state'
@@ -117,7 +117,7 @@ export const dashboardList = component('beacon-dashboard-list', {
                 {
                   id: 'delete',
                   label: message('common.delete'),
-                  icon: luTrash2,
+                  icon: luTrash,
                   onClick: () => remove(item),
                 },
               ],

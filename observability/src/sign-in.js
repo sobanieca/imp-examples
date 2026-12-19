@@ -55,7 +55,7 @@ export const signInPage = component('beacon-sign-in', {
           }),
           textField({
             field: 'password',
-            type: 'password',
+            type: 'secret',
             label: message('signIn.password'),
             required: true,
           }),

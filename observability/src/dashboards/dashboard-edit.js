@@ -1,6 +1,6 @@
 import { component } from 'imp'
 import { lang, t } from 'imp/i18n'
-import { luArrowDown, luArrowUp, luPencil, luPlus, luSearch, luTrash2 } from 'imp/icons'
+import { luArrowDown, luArrowUp, luPencil, luPlus, luSearch, luTrash } from 'imp/icons'
 import { useHttpClient } from 'imp/http'
 import { beforeLeave, navigate } from 'imp/router'
 import { computed, initState, useState } from 'imp/state'
@@ -160,7 +160,7 @@ const dashboardForm = component('beacon-dashboard-form', {
                     iconButton('editor.editPanel', item.title, luPencil, () =>
                       openEditor(values.get().panels.find((panel) => panel.id === item.id)),
                     ),
-                    iconButton('editor.removePanel', item.title, luTrash2, () =>
+                    iconButton('editor.removePanel', item.title, luTrash, () =>
                       removePanel(item.id),
                     ),
                   ),

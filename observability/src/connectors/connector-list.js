@@ -1,6 +1,6 @@
 import { component } from 'imp'
 import { lang, t } from 'imp/i18n'
-import { luPlus, luTrash2 } from 'imp/icons'
+import { luPlus, luTrash } from 'imp/icons'
 import { useHttpClient } from 'imp/http'
 import { computed, initState } from 'imp/state'
 import { button, heading, icon, text } from 'imp/std'
@@ -151,7 +151,7 @@ export const connectorList = component('beacon-connector-list', {
                     label: t('connectors.remove', { name: row.name }),
                     events: { click: () => remove(row) },
                   },
-                  icon(luTrash2),
+                  icon(luTrash),
                 ),
               ),
           },

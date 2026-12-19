@@ -1,6 +1,6 @@
 import { component } from 'imp'
 import { span } from 'imp/html'
-import { luMinus, luPlus, luShoppingCart, luTrash2 } from 'imp/icons'
+import { luMinus, luPlus, luShoppingCart, luTrash } from 'imp/icons'
 import { initHttpClient, useHttpClient } from 'imp/http'
 import { computed, initState, useState } from 'imp/state'
 import { button, icon, text } from 'imp/std'
@@ -59,7 +59,7 @@ const cartContents = component('impulse-cart-contents', {
                   iconButton(`One more ${item.name}`, luPlus, () =>
                     setQuantity(item.id, item.quantity + 1),
                   ),
-                  iconButton(`Remove ${item.name}`, luTrash2, () => setQuantity(item.id, 0)),
+                  iconButton(`Remove ${item.name}`, luTrash, () => setQuantity(item.id, 0)),
                 ),
             }),
             flex(
