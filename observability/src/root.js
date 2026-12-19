@@ -1,5 +1,4 @@
 import { component } from 'imp'
-import { lang } from 'imp/i18n'
 import { luActivity, luLayoutDashboard, luPlug } from 'imp/icons'
 import { initHttpClient } from 'imp/http'
 import { redirect, router, wait } from 'imp/router'
@@ -14,9 +13,8 @@ import { connectorList } from './connectors/connector-list.js'
 import { dashboardEdit } from './dashboards/dashboard-edit.js'
 import { dashboardList } from './dashboards/dashboard-list.js'
 import { dashboardView } from './dashboards/dashboard-view.js'
-import { LANGUAGES, message, writeLang } from './i18n.js'
+import { message } from './i18n.js'
 import { signInPage } from './sign-in.js'
-import { themeChoices } from './theme.js'
 import { readToken, writeToken } from './token.js'
 
 // The guard of the root covers every node: the sign-in page is open, the rest
@@ -50,8 +48,6 @@ export const root = component('beacon-root', {
     })
     session.watch(self, (user) => user && api.get('/dashboards').then(dashboards.set))
 
-    lang.watch(self, writeLang)
-
     const signOut = () => {
       writeToken(null)
       session.set(null)
@@ -77,10 +73,8 @@ export const root = component('beacon-root', {
                 notifications({ variant: 'ghost' }),
                 accountMenu(
                   { name: user.name, description: user.email, onSignOut: signOut },
-                  langSelect({ languages: LANGUAGES, variant: 'ghost', remember: false }),
-                  // The labels of the theme choices are plain strings, so the picker is
-                  // built again in the new language.
-                  lang.view(() => themeSelect({ themes: themeChoices(), variant: 'ghost' })),
+                  langSelect({ variant: 'ghost' }),
+                  themeSelect({ variant: 'ghost' }),
                 ),
               ]
             : null,

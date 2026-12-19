@@ -2,19 +2,10 @@ import { lang, t } from 'imp/i18n'
 import { computed } from 'imp/state'
 
 // The languages Beacon ships. Each one has a file in locales/ with the same keys.
-export const LANGUAGES = ['en', 'pl']
-
 export const translations = {
   en: () => import('./locales/en.js'),
   pl: () => import('./locales/pl.js'),
 }
-
-// The choice of the language picker lives in localStorage, like the session token.
-const KEY = 'beacon.lang'
-
-export const readLang = () => localStorage.getItem(KEY)
-
-export const writeLang = (code) => localStorage.setItem(KEY, code)
 
 // A message as a live text node, for a child: it changes in place with the language.
 export const say = (key, values) => lang.text(() => t(key, values))

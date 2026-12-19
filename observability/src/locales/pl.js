@@ -79,7 +79,6 @@ export default {
     delete: 'Usuń',
   },
   shell: {
-    themes: { dark: 'Ciemny', light: 'Jasny' },
     tagline: 'monitoring',
     notFound: 'Nie znaleziono strony',
   },

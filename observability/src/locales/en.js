@@ -24,7 +24,6 @@ export default {
     delete: 'Delete',
   },
   shell: {
-    themes: { dark: 'Dark', light: 'Light' },
     tagline: 'observability',
     notFound: 'Page not found',
   },
